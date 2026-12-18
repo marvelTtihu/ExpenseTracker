@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { useTransaction } from "../hooks/useTransaction";
+import { useTransaction } from "../../hooks/useTransaction";
+import Button from "../ui/Button";
+import Dropdown from "../ui/Dropdown";
 
-const ExpenseForm = () => {
-  const { addExpense, CATEGORIES } = useTransaction();
+const TransactionForm = ({ categories, label, type }) => {
+  const { addTransaction } = useTransaction();
 
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
-  const [category, setCategory] = useState(CATEGORIES[0]);
+  const [category, setCategory] = useState("");
   const [amount, setAmount] = useState("");
   const [desc, setDesc] = useState("");
 
@@ -16,16 +18,17 @@ const ExpenseForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    addExpense({
+    addTransaction({
       id: Date.now(),
       name,
+      type,
       category,
       amount: Number(amount),
       desc,
     });
 
     setName("");
-    setCategory(CATEGORIES[0]);
+    setCategory("");
     setAmount("");
     setDesc("");
 
@@ -34,12 +37,9 @@ const ExpenseForm = () => {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={openForm}
-        className="mt-6 rounded-lg bg-black px-4 py-2 font-medium text-white transition duration-300 ease-in-out hover:bg-gray-700 cursor-pointer">
-        + Add expense
-      </button>
+      <div className="relative">
+        <Button onClick={openForm} className="absolute top-6 right-4 py-1 px-4 bg-black text-white rounded-4xl cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-800" label={"Add +"}/>
+      </div>
       {isOpen && (
         <article
           onClick={closeForm}
@@ -48,16 +48,16 @@ const ExpenseForm = () => {
           <article
             role="dialog"
             aria-modal="true"
-            aria-labelledby="expense-title"
+            aria-labelledby="title"
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
           >
             <article className="mb-6 flex items-center justify-between">
               <h3
-                id="expense-title"
+                id="title"
                 className="text-xl font-bold text-slate-800"
               >
-                Add New Expense
+                {label}
               </h3>
 
               <button
@@ -71,6 +71,7 @@ const ExpenseForm = () => {
             </article>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+
               {/* Name */}
               <article>
                 <label
@@ -86,33 +87,21 @@ const ExpenseForm = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  placeholder="Expense name..."
+                  placeholder="Transaction name..."
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </article>
-
-              {/* Category */}
+              
+              {/* Categories */}
               <article>
-                <label
-                  htmlFor="category"
-                  className="mb-1 block text-sm font-medium"
-                >
-                  Category*
-                </label>
-
-                <select
-                  id="category"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  required
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-blue-500"
-                >
-                  {CATEGORIES.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
+              <Dropdown 
+              label="Categories*"
+              options={categories}
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              labelClassName="block text-sm font-medium mb-1"
+              selectClassName="cursor-pointer w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-blue-500"
+              />
               </article>
 
               {/* Amount */}
@@ -160,16 +149,16 @@ const ExpenseForm = () => {
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="rounded-lg border border-slate-300 px-4 py-2 hover:bg-slate-100"
+                  className="rounded-lg border border-slate-300 px-4 py-2 hover:bg-slate-100 cursor-pointer"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="rounded-lg bg-gray-600 px-4 py-2 font-medium text-white transition duration-300 ease-in-out hover:bg-gray-700"
+                  className="rounded-lg bg-black px-4 py-2 font-medium text-white transition duration-300 ease-in-out hover:bg-gray-700 cursor-pointer"
                 >
-                  Add Expense
+                  Add
                 </button>
               </article>
             </form>
@@ -180,4 +169,4 @@ const ExpenseForm = () => {
   );
 };
 
-export default ExpenseForm;
+export default TransactionForm;

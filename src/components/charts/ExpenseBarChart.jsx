@@ -7,19 +7,19 @@ import {
   XAxis,
   ResponsiveContainer,
 } from "recharts";
-import { formatRupiah } from "../utils/format";
-import { useTransaction } from "../hooks/useTransaction";
+import { formatRupiah } from "../../utils/format";
+import { useTransaction } from "../../hooks/useTransaction";
 
 export default function ExpenseBarChart() {
-  const { categoryTotals } = useTransaction();
+  const { expenseTotals } = useTransaction();
 
-  const data = Object.entries(categoryTotals || {}).map(([category, amount]) => ({
+  const data = Object.entries(expenseTotals || {}).map(([category, amount]) => ({
     category,
     amount
   }))
 
   return (
-    <>
+    <div className="w-full max-w-3xl mx-auto h-[350px] my-10">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data}>
           <CartesianGrid stroke="#717171" strokeDasharray="3 3" />
@@ -37,7 +37,7 @@ export default function ExpenseBarChart() {
           />
         </BarChart>
       </ResponsiveContainer>
-    </>
+    </div>
   );
 };
 

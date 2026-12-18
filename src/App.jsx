@@ -1,11 +1,12 @@
 import { Route, Routes } from "react-router";
 
-import Sidebar from "./components/Sidebar";
+import Sidebar from "./components/layout/Sidebar";
 
 import Dashboard from "./pages/Dashboard";
 import Analytics from "./pages/Analytics";
 import Expense from "./pages/Expense";
-import Budget from "./pages/Budget"
+import Income from "./pages/Income";
+// import Budget from "./pages/Budget"
 
 const App = () => {
 
@@ -18,7 +19,7 @@ const App = () => {
                     <Route path="/" element={<Dashboard />}/>
                     <Route path="/analytics" element={<Analytics /> } />
                     <Route path="/expense" element={<Expense />}/>
-                    <Route path="/budget" element={<Budget />} />
+                    <Route path="/income" element={<Income />}/>
                 </Routes>
             </main>
         </div>

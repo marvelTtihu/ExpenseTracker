@@ -2,24 +2,30 @@ import { useState, useEffect } from "react"
 import { TransactionContext } from "./TransactionContext"
 
 export const TransactionProvider = ({children}) => {
-    const [expenses, setExpenses] = useState(() => {
-        const savedExpense = localStorage.getItem("expenses");
-        return savedExpense ? JSON.parse(savedExpense) : [
-        {id: 1, name: "Example", category: "Food & Drinks", amount: 10000, desc:"Hello there!" },
-    ]
+    const [transactions, setTransactions] = useState(() => {
+        const savedTransaction = localStorage.getItem("transactions");
+        return savedTransaction ? JSON.parse(savedTransaction) : []
     })
-
     const [budgets, setBudgets] = useState(() => {
         const savedBudgets = localStorage.getItem("budgets");
-        return savedBudgets ? JSON.parse(savedBudgets) : [];
+        return savedBudgets ? JSON.parse(savedBudgets) : []
     })
 
     useEffect(() => {
-        localStorage.setItem("expenses", JSON.stringify(expenses));
+        localStorage.setItem("transactions", JSON.stringify(transactions));
         localStorage.setItem("budgets", JSON.stringify(budgets));
-    }, [expenses, budgets])
+    }, [transactions, budgets])
+
+    const INCOME_CATEGORIES = [
+        "Salary",
+        "Freelance",
+        "Business",
+        "Investment",
+        "Gift & Donations",
+        "Others"
+    ]
     
-    const CATEGORIES = [
+    const EXPENSE_CATEGORIES = [
         "Food & Drinks",
         "Groceries",
         "Transportation",
@@ -31,8 +37,9 @@ export const TransactionProvider = ({children}) => {
         "Travel",
         "Bills & Subscription",
         "Gift & Donations",
-        "Other"
+        "Others"
     ];
+
 
     const setBudget = (category, limit) => {
         setBudgets((prev) => {const exists = prev.some((budget) => budget.category === category);
@@ -43,30 +50,32 @@ export const TransactionProvider = ({children}) => {
     }
 
     const getSpent = (category) => {
-        return expenses
-            .filter((expense) => expense.category === category)
-            .reduce((total, expense) => total + Number(expense.amount), 0);
+        return transactions
+            .filter((transaction) => transaction.category === category)
+            .reduce((total, transaction) => total + Number(transaction.amount), 0);
     };
 
     const deleteBudget = (id) => {
         setBudgets((prev) => prev.filter((b) => b.id !== id));
     }
 
-    const addExpense = (newExpense) => {
-        setExpenses((prev) => [...prev, newExpense]);
+    const addTransaction = (newTransactions) => {
+        setTransactions((prev) => [...prev, newTransactions]);
     }
 
-    const editExpense = (id, updatedExpense) => {
-        setExpenses((prev) => prev.map((item) => item.id === id ? {...item, ...updatedExpense} : item))
+    const editTransaction = (id, updatedTransaction) => {
+        setTransactions((prev) => prev.map((item) => item.id === id ? {...item, ...updatedTransaction} : item))
     }
 
-    const deleteExpense = (id) => {
-        setExpenses((prev) => prev.filter((item) => item.id !== id));
+    const deleteTransaction = (id) => {
+        setTransactions((prev) => prev.filter((item) => item.id !== id));
     }
 
-    const categoryTotals = expenses.reduce((acc, expense) => {
-        const category = expense.category;
-        const amount = expense.amount;
+    const expenseTotals = transactions
+        .filter((item) => item.type === "expense")
+        .reduce((acc, transaction) => {
+        const category = transaction.category;
+        const amount = transaction.amount;
         acc[category] = (acc[category] || 0) + amount;
 
         return acc;
@@ -74,7 +83,7 @@ export const TransactionProvider = ({children}) => {
 
 
     return(
-        <TransactionContext value={{expenses, addExpense, editExpense, deleteExpense, budgets, setBudget, deleteBudget, getSpent, categoryTotals, CATEGORIES}}>
+        <TransactionContext value={{transactions, addTransaction, editTransaction, deleteTransaction, budgets, setBudget, deleteBudget, getSpent, expenseTotals, INCOME_CATEGORIES, EXPENSE_CATEGORIES}}>
             {children}
         </TransactionContext>
     )
