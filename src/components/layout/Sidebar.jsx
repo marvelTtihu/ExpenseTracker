@@ -3,7 +3,7 @@ import { MdDashboard } from "react-icons/md";
 import { FaTable } from "react-icons/fa";
 import { BsPiggyBankFill } from "react-icons/bs";
 import { IoWallet } from "react-icons/io5";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 // import { FaMoneyCheck } from "react-icons/fa6";
 import { useState } from "react";
 
@@ -11,7 +11,7 @@ const Sidebar = () => {
     const [isOpen, setIsOpen] = useState(true);
 
     const navItems = [
-        { to: "/", name: "Dashboard", icon: <MdDashboard />},
+        { to: "/", name: "Dashboard", icon: <MdDashboard />, end: true},
         { to: "/expense", name: "Expense", icon: <IoWallet />},
         // { to: "/budget", name: "Budget", icon: <FaMoneyCheck />},
         {to: "/income", name: "Income", icon: <BsPiggyBankFill /> },
@@ -26,7 +26,7 @@ const Sidebar = () => {
                 }`}>LOGO</h2>
                     <button 
                         onClick={() => setIsOpen((prev) => !prev)} 
-                        className="p-2 text-2xl rounded-lg hover:bg-slate-800 hover:text-white transition-colors cursor-pointer mr-1"
+                        className="p-2 text-2xl rounded-lg hover:bg-slate-800 hover:text-white active:bg-slate-800 active:text-white transition-colors cursor-pointer mr-1"
                         aria-label="Toggle Sidebar">
                         <FaBars />
                     </button>    
@@ -34,10 +34,10 @@ const Sidebar = () => {
 
                 <nav className="flex flex-col px-4 py-2 my-4 gap-y-6 text-[1.2rem]">
                     {navItems.map((item) => (
-                        <Link key={item.to} to={item.to} className="flex items-center gap-2 px-3 py-3 rounded-lg  transition-colors duration-200 ease-in-out hover:bg-slate-800 hover:text-white group text-base">
+                        <NavLink key={item.to} to={item.to} className={({ isActive }) => `flex items-center gap-2 px-3 py-3 rounded-lg transition-colors duration-200 ease-in-out hover:bg-slate-800 hover:text-white group text-base ${isActive ? "bg-slate-800 text-white" : "bg-white text-black" }`}>
                             <span className="text-2xl shrink-0">{item.icon} </span>
                             <span className={`${isOpen ? "opacity-100 w-auto" : "opacity-0 w-0 pointer-events-none"}`}>{item.name}</span>
-                        </Link>
+                        </NavLink>
                     ))}
                 </nav>
             </aside>
