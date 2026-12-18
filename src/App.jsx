@@ -6,7 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import Analytics from "./pages/Analytics";
 import Expense from "./pages/Expense";
 import Income from "./pages/Income";
-// import Budget from "./pages/Budget"
+import Budget from "./pages/Budget"
 
 const App = () => {
 
@@ -17,9 +17,10 @@ const App = () => {
             <main className="flex-1"> 
                 <Routes>
                     <Route path="/" element={<Dashboard />}/>
-                    <Route path="/analytics" element={<Analytics /> } />
                     <Route path="/expense" element={<Expense />}/>
                     <Route path="/income" element={<Income />}/>
+                    <Route path="/budget" element= {<Budget />} />
+                     <Route path="/analytics" element={<Analytics /> } />
                 </Routes>
             </main>
         </div>

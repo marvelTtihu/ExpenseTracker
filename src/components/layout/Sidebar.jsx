@@ -4,7 +4,7 @@ import { FaTable } from "react-icons/fa";
 import { BsPiggyBankFill } from "react-icons/bs";
 import { IoWallet } from "react-icons/io5";
 import { NavLink } from "react-router";
-// import { FaMoneyCheck } from "react-icons/fa6";
+import { FaMoneyCheck } from "react-icons/fa6";
 import { useState } from "react";
 
 const Sidebar = () => {
@@ -13,8 +13,8 @@ const Sidebar = () => {
     const navItems = [
         { to: "/", name: "Dashboard", icon: <MdDashboard />, end: true},
         { to: "/expense", name: "Expense", icon: <IoWallet />},
-        // { to: "/budget", name: "Budget", icon: <FaMoneyCheck />},
         {to: "/income", name: "Income", icon: <BsPiggyBankFill /> },
+        { to: "/budget", name: "Budget", icon: <FaMoneyCheck />},
         { to: "/analytics", name: "Analytics", icon: <FaTable />},
     ]
 
