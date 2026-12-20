@@ -1,15 +1,11 @@
-export default function Dropdown({ label, value, onChange, options, labelClassName, selectClassName}) {
+export default function Dropdown({value, onChange, options, className}) {
     return(
-        <div>
-            <label className={labelClassName}>{label}</label>
-            
-            <select value={value} onChange={onChange} className={selectClassName}>
-                {options.map((item) => (
-                    <option key={item} value={item}>
-                        {item}
-                    </option>
-                ))}
-            </select>
-        </div>
+        <select value={value} onChange={onChange} className={className}>
+            {options.map((item) => (
+                <option key={item} value={item}>
+                    {item}
+                </option>
+            ))}
+        </select>
     );
 }
