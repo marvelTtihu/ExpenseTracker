@@ -1,7 +1,7 @@
-export default function Button({ onClick, label, className }) {
+export default function Button({ onClick, label, className, icon }) {
     return(
         <button onClick={onClick} className={className}>
-            {label}
+            {icon} {label} 
         </button>
     );
 }
