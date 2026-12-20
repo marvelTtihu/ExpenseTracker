@@ -12,6 +12,8 @@ const TransactionForm = ({ categories, label, type }) => {
   const [amount, setAmount] = useState("");
   const [desc, setDesc] = useState("");
 
+  console.log(category)
+
   const openForm = () => setIsOpen(true);
   const closeForm = () => setIsOpen(false);
 
@@ -100,6 +102,8 @@ const TransactionForm = ({ categories, label, type }) => {
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="cursor-pointer w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-blue-500"
+              placeholder="Select category..."
+              required
               />
               </article>
 

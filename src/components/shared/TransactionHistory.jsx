@@ -1,7 +1,13 @@
 import { formatRupiah } from "../../utils/format";
 import { useTransaction } from "../../hooks/useTransaction";
 import { useState } from "react";
+import Button from "../ui/Button";
 import Dropdown from "../ui/Dropdown";
+import { FaRegEdit } from "react-icons/fa";
+import { MdOutlineDelete } from "react-icons/md";
+
+const editIcon = <FaRegEdit />
+const deleteIcon = <MdOutlineDelete />
 
 const TransactionHistory = ({categories, label, type}) => {
   const { transactions, deleteTransaction, } = useTransaction();
@@ -21,6 +27,7 @@ const TransactionHistory = ({categories, label, type}) => {
         value={selectedOptions}
         onChange={(e) => setSelectedOptions(e.target.value)}
         options={categories}
+        placeholder="All Categories"
         />
       <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <article className="overflow-x-auto">
@@ -62,13 +69,9 @@ const TransactionHistory = ({categories, label, type}) => {
                         {item.desc || "-"}
                       </span>
                     </td>
-                    <td className="px-4 py-4 md:px-6">
-                      <button
-                      className="cursor-pointer font-medium text-red-600 px-3 py-1 md:px-4 bg-red-200 rounded-xl transition-all hover:text-red-700 hover:bg-red-300"
-                      onClick={() => deleteTransaction(item.id)}
-                      >
-                      Delete
-                      </button>
+                    <td className="flex gap-4 px-4 py-4 md:px-6">
+                      <Button icon={deleteIcon} onClick={() => deleteTransaction(item.id)} className="cursor-pointer font-medium text-red-600 px-3 py-1 md:px-4 bg-red-200 rounded-xl transition-all hover:text-red-700 hover:bg-red-300"/>
+                      <Button icon={editIcon} className="cursor-pointer font-medium bg-slate-800 text-slate-100 px-3 py-1 md:px-4 rounded-xl"/>
                     </td>
                   </tr>
                 ))
