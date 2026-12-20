@@ -94,13 +94,12 @@ const TransactionForm = ({ categories, label, type }) => {
               
               {/* Categories */}
               <article>
+              <label className="block text-sm font-medium mb-1">Categories*</label>
               <Dropdown 
-              label="Categories*"
               options={categories}
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              labelClassName="block text-sm font-medium mb-1"
-              selectClassName="cursor-pointer w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-blue-500"
+              className="cursor-pointer w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-blue-500"
               />
               </article>
 
