@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTransaction } from "../hooks/useTransaction";
 import { formatRupiah } from "../utils/format";
+import Dropdown from "../components/ui/Dropdown";
 
 export default function Budget() {
     const { getSpent, budgets, setBudget, deleteBudget, EXPENSE_CATEGORIES} = useTransaction();
@@ -59,20 +60,14 @@ export default function Budget() {
                     <form
                         onSubmit={handleSubmit}
                         className="mt-6 bg-white p-4 rounded-lg shadow-sm flex flex-col md:flex-row gap-3 md:items-end"
-                    >
-                        <label className="flex flex-col gap-1 text-sm flex-1">
-                            Category
-                            <select
-                                value={category}
-                                onChange={(e) => setCategory(e.target.value)}
-                                className="border border-slate-300 rounded px-3 py-2"
-                            >
-                                {EXPENSE_CATEGORIES.map((item) => (
-                                    <option key={item} value={item}>
-                                        {item}
-                                    </option>
-                                ))}
-                            </select>
+                    >   
+                        <label className="flex flex-col gap-1 text-sm flex-1">Categories* 
+                        <Dropdown
+                        options={EXPENSE_CATEGORIES}
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        className="border border-slate-300 rounded px-3 py-2"  
+                        />
                         </label>
 
                         <label className="flex flex-col gap-1 text-sm flex-1">
