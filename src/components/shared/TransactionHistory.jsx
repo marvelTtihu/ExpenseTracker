@@ -5,13 +5,16 @@ import Button from "../ui/Button";
 import Dropdown from "../ui/Dropdown";
 import { FaRegEdit } from "react-icons/fa";
 import { MdOutlineDelete } from "react-icons/md";
+import TransactionForm from "./TransactionForm";
 
 const editIcon = <FaRegEdit />
 const deleteIcon = <MdOutlineDelete />
 
 const TransactionHistory = ({categories, label, type}) => {
-  const { transactions, deleteTransaction, } = useTransaction();
+  const { transactions, deleteTransaction } = useTransaction();
+  const [ editingItem, setEditingItem] = useState(null);
   const [selectedOptions, setSelectedOptions] = useState("");
+
 
   const filteredTransaction = transactions.filter((item) => {
     const selectedType = !type || item.type === type;
@@ -44,7 +47,7 @@ const TransactionHistory = ({categories, label, type}) => {
             <tbody className="divide-y divide-slate-100">
               {filteredTransaction.length === 0 ? (
                 <tr>
-                  <td className="text-slate-500 px-4 py-4 md:px-6">Nothing. Add one!</td>
+                  <td className="text-slate-500 px-4 py-4 md:px-6">Nothing yet, set one.</td>
                 </tr>
               ) : (
                 filteredTransaction.map((item) => (
@@ -71,7 +74,8 @@ const TransactionHistory = ({categories, label, type}) => {
                     </td>
                     <td className="flex gap-4 px-4 py-4 md:px-6">
                       <Button icon={deleteIcon} onClick={() => deleteTransaction(item.id)} className="cursor-pointer font-medium text-red-600 px-3 py-1 md:px-4 bg-red-200 rounded-xl transition-all hover:text-red-700 hover:bg-red-300"/>
-                      <Button icon={editIcon} className="cursor-pointer font-medium bg-slate-800 text-slate-100 px-3 py-1 md:px-4 rounded-xl"/>
+                      <Button icon={editIcon} onClick={() => setEditingItem(item)}className="cursor-pointer font-medium bg-slate-800 text-slate-100 px-3 py-1 md:px-4 rounded-xl" 
+                      />
                     </td>
                   </tr>
                 ))
@@ -80,6 +84,19 @@ const TransactionHistory = ({categories, label, type}) => {
           </table>
         </article>
       </article>
+
+      <div>
+        {editingItem && 
+          <TransactionForm
+            key={editingItem.id}
+            categories={categories}
+            label={label}
+            type={type}
+            prevData={editingItem}
+            onClose={() => setEditingItem(null)}
+          />
+        }
+      </div>
     </section>
   );
 };
