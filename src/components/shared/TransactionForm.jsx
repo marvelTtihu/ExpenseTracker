@@ -3,31 +3,46 @@ import { useTransaction } from "../../hooks/useTransaction";
 import Button from "../ui/Button";
 import Dropdown from "../ui/Dropdown";
 
-const TransactionForm = ({ categories, label, type }) => {
-  const { addTransaction } = useTransaction();
+const TransactionForm = ({ categories, label, type, prevData = null, onClose }) => {
+  const { addTransaction, editTransaction } = useTransaction();
 
-  const [isOpen, setIsOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [category, setCategory] = useState("");
-  const [amount, setAmount] = useState("");
-  const [desc, setDesc] = useState("");
+  const [name, setName] = useState(prevData?.name || "");
+  const [category, setCategory] = useState(prevData?.category || "");
+  const [amount, setAmount] = useState( prevData ? String(prevData.amount) : "");
+  const [desc, setDesc] = useState(prevData?.desc || "");
+  const [isOpen, setIsOpen] = useState(Boolean(prevData));
 
-  console.log(category)
 
   const openForm = () => setIsOpen(true);
-  const closeForm = () => setIsOpen(false);
+  const closeForm = () => {
+    setIsOpen(false);
+    setName("");
+    setCategory("");
+    setAmount("");
+    setDesc("");
+
+    if(onClose) onClose();
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    addTransaction({
-      id: Date.now(),
+    const transactionData = {
       name,
       type,
       category,
       amount: Number(amount),
       desc,
-    });
+    };
+
+    if(prevData){
+      editTransaction(prevData.id, transactionData)
+    } else {
+      addTransaction({
+          id: Date.now(),
+          ...transactionData
+      })
+    }
 
     setName("");
     setCategory("");
@@ -39,9 +54,10 @@ const TransactionForm = ({ categories, label, type }) => {
 
   return (
     <>
-      <div className="relative">
-        <Button onClick={openForm} className="absolute top-6 right-4 py-1 px-4 bg-black text-white rounded-4xl cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-800" label={"Add +"}/>
-      </div>
+      {!prevData && <div className="relative">
+        <Button onClick={openForm} className="absolute top-6 right-4 py-1 px-4 bg-black text-white rounded-4xl cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-800" label="Add +"/>
+      </div>}
+
       {isOpen && (
         <article
           onClick={closeForm}
@@ -68,7 +84,7 @@ const TransactionForm = ({ categories, label, type }) => {
                 aria-label="Close form"
                 className="rounded-lg px-3 py-1 text-2xl text-slate-500 hover:bg-slate-100"
               >
-                &times;
+
               </button>
             </article>
 
@@ -161,7 +177,7 @@ const TransactionForm = ({ categories, label, type }) => {
                   type="submit"
                   className="rounded-lg bg-black px-4 py-2 font-medium text-white transition duration-300 ease-in-out hover:bg-gray-700 cursor-pointer"
                 >
-                  Add
+                  {prevData ? "Update" : "Add"}
                 </button>
               </article>
             </form>
